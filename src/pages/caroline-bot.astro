@@ -1,5 +1,7 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import carolineBotPhoto from "../assets/images/caroline-bot-avocate-cherbourg.jpg";
 
 const domaines = [
   {
@@ -29,11 +31,51 @@ const domaines = [
 ] as const;
 
 const specialites = ["Responsabilité", "Pénal routier", "Bancaire", "Baux"] as const;
+const profileSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": "https://www.drbavocatscherbourg.com/caroline-bot#profile",
+  "url": "https://www.drbavocatscherbourg.com/caroline-bot",
+  "inLanguage": "fr-FR",
+  "isPartOf": {
+    "@id": "https://www.drbavocatscherbourg.com/#website"
+  },
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://www.drbavocatscherbourg.com/caroline-bot#person",
+    "name": "Caroline Bot",
+    "url": "https://www.drbavocatscherbourg.com/caroline-bot",
+    "image": "https://www.drbavocatscherbourg.com/images/caroline-bot-avocate-cherbourg.jpg",
+    "jobTitle": "Avocat, ancien Bâtonnier du Barreau de Cherbourg",
+    "description": "Avocate (serment prêté à Rennes le 13 janvier 2005), inscrite au Barreau de Cherbourg depuis 2006, élue Bâtonnier du Barreau de Cherbourg en décembre 2017 pour deux ans, associée de DRB Avocats.",
+    "worksFor": {
+      "@id": "https://www.drbavocatscherbourg.com/#cabinet"
+    },
+    "memberOf": {
+      "@type": "Organization",
+      "name": "Barreau de Cherbourg"
+    },
+    "knowsAbout": [
+      "Responsabilité civile",
+      "Responsabilité médicale",
+      "Préjudice corporel",
+      "Droit pénal routier",
+      "Droit bancaire",
+      "Droit des baux"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Cherbourg-en-Cotentin",
+      "addressCountry": "FR"
+    }
+  }
+};
 ---
 
 <BaseLayout
-  title="Caroline Bot — Avocat — DRB Avocats"
-  description="Caroline Bot, avocat et ancien Bâtonnier à Cherbourg. Spécialisée en responsabilité civile, droit pénal routier, droit bancaire et droit des baux."
+  title="Caroline Bot, avocate et ancien Bâtonnier à Cherbourg"
+  description="Ancien Bâtonnier du Barreau de Cherbourg, Caroline Bot intervient en responsabilité civile et médicale, droit pénal routier, droit bancaire et baux."
+  schema={profileSchema}
   currentPath="/caroline-bot"
 >
   <!-- Hero -->
@@ -75,14 +117,20 @@ const specialites = ["Responsabilité", "Pénal routier", "Bancaire", "Baux"] as
         <!-- Image -->
         <div class="relative">
           <div class="aspect-[3/4] overflow-hidden bg-sand">
-            <img
-              src="https://le-de.cdn-website.com/e7b4430ff46446b59fbb67b6af12a95d/dms3rep/multi/opt/e054f26c-6862-4f61-b380-70438c7efb64-1600-1920w.jpg"
-              alt="Caroline Bot"
+            <Image
+              src={carolineBotPhoto}
+              alt="Caroline Bot, avocate et ancien Bâtonnier à Cherbourg"
+              width={600}
+              height={800}
+              fit="cover"
+              widths={[400, 600, 900, 1200]}
+              sizes="(min-width: 1024px) 560px, calc(100vw - 48px)"
+              priority
               class="w-full h-full object-cover"
             />
           </div>
           <div class="absolute -bottom-6 -right-6 p-8 bg-gold text-navy">
-            <p class="text-xs tracking-wider uppercase mb-1 opacity-60">
+            <p class="text-xs tracking-wider uppercase mb-1">
               Serment
             </p>
             <p class="font-display font-medium">13 janvier 2005</p>
@@ -92,7 +140,7 @@ const specialites = ["Responsabilité", "Pénal routier", "Bancaire", "Baux"] as
 
         <!-- Bio -->
         <div>
-          <p class="text-gold text-sm tracking-super-wide uppercase mb-6">
+          <p class="text-gold-deep text-sm tracking-super-wide uppercase mb-6">
             Parcours
           </p>
           <h2
@@ -121,7 +169,7 @@ const specialites = ["Responsabilité", "Pénal routier", "Bancaire", "Baux"] as
           </div>
 
           <div class="mt-12 pt-8 border-t border-sand">
-            <p class="text-xs tracking-wider uppercase text-charcoal/40 mb-4">
+            <p class="text-xs tracking-wider uppercase text-charcoal/70 mb-4">
               Domaines principaux
             </p>
             <div class="flex flex-wrap gap-3">
@@ -141,7 +189,7 @@ const specialites = ["Responsabilité", "Pénal routier", "Bancaire", "Baux"] as
   <section class="py-32 bg-white">
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
       <div class="text-center mb-20">
-        <p class="text-gold text-sm tracking-super-wide uppercase mb-6">
+        <p class="text-gold-deep text-sm tracking-super-wide uppercase mb-6">
           Expertise
         </p>
         <h2 class="text-3xl lg:text-4xl font-display font-light text-navy">
@@ -154,13 +202,13 @@ const specialites = ["Responsabilité", "Pénal routier", "Bancaire", "Baux"] as
         {
           domaines.map((domaine) => (
             <div class="bg-white p-10 hover:bg-cream transition-colors duration-300">
-              <p class="text-gold text-xs tracking-wider uppercase mb-3">
+              <p class="text-gold-deep text-xs tracking-wider uppercase mb-3">
                 {domaine.subtitle}
               </p>
               <h3 class="text-lg font-display font-medium text-navy mb-3">
                 {domaine.title}
               </h3>
-              <p class="text-sm text-charcoal/50 leading-relaxed">
+              <p class="text-sm text-charcoal/70 leading-relaxed">
                 {domaine.description}
               </p>
             </div>

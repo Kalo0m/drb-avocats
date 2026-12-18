@@ -1,25 +1,28 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import anneRabaeyPhoto from "../assets/images/anne-rabaey-avocate-cherbourg.jpg";
+import carolineBotPhoto from "../assets/images/caroline-bot-avocate-cherbourg.jpg";
 
 const avocates = [
   {
     name: "Anne Rabaey",
     role: "Avocat & Médiateur",
     description:
-      "Spécialisée en droit de la famille, droit pénal, droit immobilier et droit des assurances. Titulaire d'un DU de Médiateur.",
+      "Intervient en droit de la famille, droit pénal, droit immobilier et droit des assurances. Titulaire d'un DU de Médiateur.",
     specialites: ["Famille", "Pénal", "Immobilier", "Assurances"],
-    image:
-      "https://le-de.cdn-website.com/e7b4430ff46446b59fbb67b6af12a95d/dms3rep/multi/opt/b6669fb7-269c-40fd-837b-129885ee29ab-1600-1920w.jpg",
+    image: anneRabaeyPhoto,
+    alt: "Anne Rabaey, avocate et médiatrice à Cherbourg",
     href: "/anne-rabaey",
   },
   {
     name: "Caroline Bot",
     role: "Avocat • Ancien Bâtonnier",
     description:
-      "Spécialisée en responsabilité civile et médicale, droit pénal routier, droit bancaire et droit des baux.",
+      "Intervient en responsabilité civile et médicale, droit pénal routier, droit bancaire et droit des baux.",
     specialites: ["Responsabilité", "Pénal routier", "Bancaire", "Baux"],
-    image:
-      "https://le-de.cdn-website.com/e7b4430ff46446b59fbb67b6af12a95d/dms3rep/multi/opt/e054f26c-6862-4f61-b380-70438c7efb64-1600-1920w.jpg",
+    image: carolineBotPhoto,
+    alt: "Caroline Bot, avocate et ancien Bâtonnier à Cherbourg",
     href: "/caroline-bot",
   },
 ] as const;
@@ -45,8 +48,8 @@ const atouts = [
 ---
 
 <BaseLayout
-  title="L'équipe — DRB Avocats"
-  description="Découvrez l'équipe du cabinet DRB Avocats à Cherbourg : Anne Rabaey et Caroline Bot, deux avocates expérimentées à votre service."
+  title="Nos avocates à Cherbourg : Anne Rabaey et Caroline Bot"
+  description="Deux avocates associées au Barreau de Cherbourg : Anne Rabaey, avocate et médiatrice, et Caroline Bot, ancien Bâtonnier. Plus de 20 ans d'exercice."
   currentPath="/equipe"
 >
   <!-- Hero -->
@@ -69,7 +72,7 @@ const atouts = [
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
       <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
         <div>
-          <p class="text-gold text-sm tracking-super-wide uppercase mb-6">
+          <p class="text-gold-deep text-sm tracking-super-wide uppercase mb-6">
             Bienvenue
           </p>
           <h2
@@ -101,13 +104,13 @@ const atouts = [
           {
             atouts.map((atout, index) => (
               <div class="p-8 bg-white border border-sand/50 hover:border-gold/30 transition-all duration-300">
-                <span class="text-gold text-xs tracking-wider uppercase mb-3 block opacity-60">
+                <span class="text-gold-deep text-xs tracking-wider uppercase mb-3 block">
                   0{index + 1}
                 </span>
                 <h3 class="text-lg font-display font-medium text-navy mb-2">
                   {atout.title}
                 </h3>
-                <p class="text-sm text-charcoal/50">{atout.description}</p>
+                <p class="text-sm text-charcoal/70">{atout.description}</p>
               </div>
             ))
           }
@@ -120,7 +123,7 @@ const atouts = [
   <section class="py-32 bg-white">
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
       <div class="text-center mb-20">
-        <p class="text-gold text-sm tracking-super-wide uppercase mb-6">
+        <p class="text-gold-deep text-sm tracking-super-wide uppercase mb-6">
           L'Équipe
         </p>
         <h2 class="text-3xl lg:text-4xl font-display font-light text-navy">
@@ -135,27 +138,32 @@ const atouts = [
             <a href={avocate.href} class="group block">
               <div class="relative overflow-hidden mb-8">
                 <div class="aspect-[3/4] overflow-hidden bg-sand">
-                  <img
+                  <Image
                     src={avocate.image}
-                    alt={avocate.name}
+                    alt={avocate.alt}
+                    width={600}
+                    height={800}
+                    fit="cover"
+                    widths={[400, 600, 900, 1200]}
+                    sizes="(min-width: 768px) 584px, calc(100vw - 48px)"
                     class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
                   />
                 </div>
                 <div class="absolute inset-0 bg-gradient-to-t from-navy/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </div>
               <div>
-                <p class="text-gold text-xs tracking-wider uppercase mb-2">
+                <p class="text-gold-deep text-xs tracking-wider uppercase mb-2">
                   {avocate.role}
                 </p>
                 <h3 class="text-2xl font-display font-medium text-navy mb-3 group-hover:text-gold transition-colors duration-300">
                   {avocate.name}
                 </h3>
-                <p class="text-sm text-charcoal/50 leading-relaxed mb-6">
+                <p class="text-sm text-charcoal/70 leading-relaxed mb-6">
                   {avocate.description}
                 </p>
                 <div class="flex flex-wrap gap-2 mb-6">
                   {avocate.specialites.map((specialite) => (
-                    <span class="px-3 py-1 bg-sand/50 text-charcoal/60 text-xs">
+                    <span class="px-3 py-1 bg-sand/50 text-charcoal/80 text-xs">
                       {specialite}
                     </span>
                   ))}

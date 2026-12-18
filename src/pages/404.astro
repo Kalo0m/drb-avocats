@@ -1,0 +1,49 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const liens = [
+  { href: "/", label: "Accueil" },
+  { href: "/equipe", label: "Nos avocates" },
+  { href: "/honoraires", label: "Honoraires" },
+  { href: "/contact", label: "Contact" },
+] as const;
+---
+
+<BaseLayout
+  title="Page introuvable — DRB Avocats"
+  description="Cette page n'existe pas ou a été déplacée. Retrouvez le cabinet DRB Avocats, avocats à Cherbourg-en-Cotentin."
+  currentPath="/404"
+>
+  <section class="pt-32 pb-20 bg-navy">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <p class="text-gold text-sm tracking-super-wide uppercase mb-6">Erreur 404</p>
+      <h1 class="text-4xl lg:text-5xl font-display font-light text-white leading-tight max-w-3xl">
+        Page <span class="font-medium">introuvable</span>
+      </h1>
+    </div>
+  </section>
+
+  <section class="py-24 bg-cream">
+    <div class="max-w-3xl mx-auto px-6 lg:px-8">
+      <p class="text-charcoal/70 leading-relaxed mb-10">
+        La page que vous cherchez n'existe pas ou a été déplacée. Vous pouvez revenir à
+        l'accueil, découvrir nos avocates ou nous contacter au
+        <a href="tel:0233941355" class="text-navy font-medium hover:underline">02 33 94 13 55</a>.
+      </p>
+      <ul class="flex flex-wrap gap-4">
+        {
+          liens.map((lien) => (
+            <li>
+              <a
+                href={lien.href}
+                class="inline-block text-sm text-navy border border-navy/20 px-6 py-3 hover:bg-navy hover:text-white transition-colors"
+              >
+                {lien.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

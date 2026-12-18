@@ -1,33 +1,12 @@
-# Robots.txt pour DRB Avocats
+# robots.txt — DRB Avocats
 # https://www.drbavocatscherbourg.com
+#
+# Un seul groupe pour tous les robots : un robot n'applique que le groupe
+# le plus précis qui le concerne, donc des groupes séparés « Allow: / »
+# pour Googlebot ou Bingbot leur faisaient ignorer « Disallow: /api/ ».
 
 User-agent: *
-Allow: /
-
-# Sitemap
-Sitemap: https://www.drbavocatscherbourg.com/sitemap.xml
-
-# Bloquer les fichiers d'administration (si applicable)
 Disallow: /api/
-
-# Autoriser les principaux crawlers
-User-agent: Googlebot
 Allow: /
 
-User-agent: Bingbot
-Allow: /
-
-User-agent: DuckDuckBot
-Allow: /
-
-
-
-
-
-
-
-
-
-
-
-
+Sitemap: https://www.drbavocatscherbourg.com/sitemap.xml
