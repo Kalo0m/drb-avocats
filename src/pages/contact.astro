@@ -1,10 +1,12 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import cabinetPhoto from "../assets/images/cabinet-drb-avocats-cherbourg.jpg";
 ---
 
 <BaseLayout
-  title="Contact — DRB Avocats"
-  description="Contactez le cabinet DRB Avocats à Cherbourg. Prenez rendez-vous avec Anne Rabaey ou Caroline Bot."
+  title="Contact et rendez-vous | DRB Avocats, avocats à Cherbourg"
+  description="DRB Avocats, 3 rue de l'Alma à Cherbourg-en-Cotentin. Tél. 02 33 94 13 55, du lundi au vendredi 9h30-12h et 14h-17h, ou par le formulaire en ligne."
   currentPath="/contact"
 >
   <!-- Hero -->
@@ -28,7 +30,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <div class="grid lg:grid-cols-2 gap-16 lg:gap-24">
         <!-- Coordonnées -->
         <div>
-          <p class="text-gold text-sm tracking-super-wide uppercase mb-6">
+          <p class="text-gold-deep text-sm tracking-super-wide uppercase mb-6">
             Nos coordonnées
           </p>
           <h2
@@ -43,7 +45,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               <span class="w-px h-16 bg-gold/30 flex-shrink-0"></span>
               <div>
                 <p
-                  class="text-xs tracking-wider uppercase text-charcoal/40 mb-2"
+                  class="text-xs tracking-wider uppercase text-charcoal/70 mb-2"
                 >
                   Adresse
                 </p>
@@ -57,7 +59,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               <span class="w-px h-12 bg-gold/30 flex-shrink-0"></span>
               <div>
                 <p
-                  class="text-xs tracking-wider uppercase text-charcoal/40 mb-2"
+                  class="text-xs tracking-wider uppercase text-charcoal/70 mb-2"
                 >
                   Téléphone
                 </p>
@@ -74,7 +76,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               <span class="w-px h-12 bg-gold/30 flex-shrink-0"></span>
               <div>
                 <p
-                  class="text-xs tracking-wider uppercase text-charcoal/40 mb-2"
+                  class="text-xs tracking-wider uppercase text-charcoal/70 mb-2"
                 >
                   Email
                 </p>
@@ -91,7 +93,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               <span class="w-px h-12 bg-gold/30 flex-shrink-0"></span>
               <div>
                 <p
-                  class="text-xs tracking-wider uppercase text-charcoal/40 mb-2"
+                  class="text-xs tracking-wider uppercase text-charcoal/70 mb-2"
                 >
                   Horaires
                 </p>
@@ -104,7 +106,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
         <!-- Formulaire -->
         <div>
-          <p class="text-gold text-sm tracking-super-wide uppercase mb-6">
+          <p class="text-gold-deep text-sm tracking-super-wide uppercase mb-6">
             Formulaire
           </p>
           <h2
@@ -123,9 +125,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                 <div>
                   <label
                     for="name"
-                    class="block text-xs tracking-wider uppercase text-charcoal/60 mb-2"
+                    class="block text-xs tracking-wider uppercase text-charcoal/70 mb-2"
                   >
-                    Nom <span class="text-gold">*</span>
+                    Nom <span class="text-gold-deep">*</span>
                   </label>
                   <input
                     type="text"
@@ -139,9 +141,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                 <div>
                   <label
                     for="email"
-                    class="block text-xs tracking-wider uppercase text-charcoal/60 mb-2"
+                    class="block text-xs tracking-wider uppercase text-charcoal/70 mb-2"
                   >
-                    Email <span class="text-gold">*</span>
+                    Email <span class="text-gold-deep">*</span>
                   </label>
                   <input
                     type="email"
@@ -158,7 +160,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                 <div>
                   <label
                     for="phone"
-                    class="block text-xs tracking-wider uppercase text-charcoal/60 mb-2"
+                    class="block text-xs tracking-wider uppercase text-charcoal/70 mb-2"
                   >
                     Téléphone
                   </label>
@@ -173,7 +175,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                 <div>
                   <label
                     for="subject"
-                    class="block text-xs tracking-wider uppercase text-charcoal/60 mb-2"
+                    class="block text-xs tracking-wider uppercase text-charcoal/70 mb-2"
                   >
                     Sujet
                   </label>
@@ -202,9 +204,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               <div>
                 <label
                   for="message"
-                  class="block text-xs tracking-wider uppercase text-charcoal/60 mb-2"
+                  class="block text-xs tracking-wider uppercase text-charcoal/70 mb-2"
                 >
-                  Message <span class="text-gold">*</span>
+                  Message <span class="text-gold-deep">*</span>
                 </label>
                 <textarea
                   id="message"
@@ -244,8 +246,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               </button>
             </div>
 
-            <p class="text-xs text-charcoal/40 mt-4 text-center">
-              Les champs marqués d'un <span class="text-gold">*</span> sont obligatoires
+            <p class="text-xs text-charcoal/70 mt-4 text-center">
+              Les champs marqués d'un <span class="text-gold-deep">*</span> sont obligatoires
             </p>
           </form>
         </div>
@@ -258,7 +260,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
       <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
         <div>
-          <p class="text-gold text-sm tracking-super-wide uppercase mb-6">
+          <p class="text-gold-deep text-sm tracking-super-wide uppercase mb-6">
             Le cabinet
           </p>
           <h2
@@ -267,11 +269,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             Situé au cœur de<br />
             <span class="font-medium">Cherbourg</span>
           </h2>
-          <p class="text-charcoal/60 leading-relaxed mb-8">
+          <p class="text-charcoal/70 leading-relaxed mb-8">
             Notre cabinet vous accueille au 3 rue de l'Alma, au premier étage,
             dans un cadre professionnel et confidentiel propice aux échanges.
           </p>
-          <div class="flex items-center gap-2 text-sm text-charcoal/40">
+          <div class="flex items-center gap-2 text-sm text-charcoal/70">
             <span class="w-2 h-2 rounded-full bg-gold"></span>
             <span>Accès facile en centre-ville</span>
           </div>
@@ -279,9 +281,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
         <div class="relative">
           <div class="aspect-[4/3] overflow-hidden">
-            <img
-              src="https://le-de.cdn-website.com/e7b4430ff46446b59fbb67b6af12a95d/dms3rep/multi/opt/IMG_20210922_154743-1920w.jpg"
-              alt="Cabinet DRB Avocats à Cherbourg"
+            <Image
+              src={cabinetPhoto}
+              alt="Le cabinet DRB Avocats, 3 rue de l'Alma à Cherbourg"
+              width={800}
+              height={600}
+              fit="cover"
+              widths={[400, 800, 1200]}
+              sizes="(min-width: 1024px) 584px, calc(100vw - 48px)"
               class="w-full h-full object-cover"
             />
           </div>

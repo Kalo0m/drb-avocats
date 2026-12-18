@@ -27,9 +27,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <div class="max-w-3xl mx-auto px-6 lg:px-8">
       <!-- Introduction -->
       <div class="mb-16">
-        <p class="text-gold text-sm tracking-super-wide uppercase mb-6">
+        <h2 class="text-gold-deep text-sm tracking-super-wide uppercase mb-6">
           Préambule
-        </p>
+        </h2>
         <div class="space-y-4 text-charcoal/70 leading-relaxed">
           <p>
             La SELARL DRB AVOCATS accorde une grande importance à la protection de vos données
@@ -47,25 +47,25 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
       <!-- Responsable du traitement -->
       <div class="mb-16">
-        <p class="text-gold text-sm tracking-super-wide uppercase mb-6">
+        <h2 class="text-gold-deep text-sm tracking-super-wide uppercase mb-6">
           01 — Responsable du traitement
-        </p>
+        </h2>
         <div class="space-y-4 text-charcoal/70 leading-relaxed">
           <p>Le responsable du traitement des données personnelles est :</p>
           <div class="bg-white p-8 border border-sand/50 space-y-3 text-sm">
             <p><strong class="text-navy">SELARL DRB AVOCATS</strong></p>
             <p>3, rue de l'Alma — 1er étage, 50102 Cherbourg-en-Cotentin</p>
-            <p>Email : <a href="mailto:dr.avocats@orange.fr" class="text-gold hover:underline">dr.avocats@orange.fr</a></p>
-            <p>Téléphone : <a href="tel:0233941355" class="text-gold hover:underline">02 33 94 13 55</a></p>
+            <p>Email : <a href="mailto:dr.avocats@orange.fr" class="text-gold-deep hover:underline">dr.avocats@orange.fr</a></p>
+            <p>Téléphone : <a href="tel:0233941355" class="text-gold-deep hover:underline">02 33 94 13 55</a></p>
           </div>
         </div>
       </div>
 
       <!-- Données collectées -->
       <div class="mb-16">
-        <p class="text-gold text-sm tracking-super-wide uppercase mb-6">
+        <h2 class="text-gold-deep text-sm tracking-super-wide uppercase mb-6">
           02 — Données collectées
-        </p>
+        </h2>
         <div class="space-y-4 text-charcoal/70 leading-relaxed">
           <p>
             Lors de votre utilisation du site, nous pouvons collecter les données suivantes :
@@ -82,8 +82,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <div class="bg-white p-8 border border-sand/50">
               <h3 class="text-navy font-medium mb-3">Données de navigation</h3>
               <p class="text-sm">
-                Aucun cookie de suivi ou d'analyse n'est déposé sur votre navigateur. Le site ne
-                fait appel à aucun outil de mesure d'audience tiers.
+                Le site utilise Vercel Web Analytics, un outil de mesure d'audience qui ne dépose
+                aucun cookie et ne collecte que des données agrégées et anonymes (pages vues,
+                provenance, type d'appareil), sans permettre de vous identifier.
               </p>
             </div>
           </div>
@@ -92,9 +93,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
       <!-- Finalités -->
       <div class="mb-16">
-        <p class="text-gold text-sm tracking-super-wide uppercase mb-6">
+        <h2 class="text-gold-deep text-sm tracking-super-wide uppercase mb-6">
           03 — Finalités du traitement
-        </p>
+        </h2>
         <div class="space-y-4 text-charcoal/70 leading-relaxed">
           <p>
             Les données collectées via le formulaire de contact sont utilisées
@@ -123,9 +124,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
       <!-- Base légale -->
       <div class="mb-16">
-        <p class="text-gold text-sm tracking-super-wide uppercase mb-6">
+        <h2 class="text-gold-deep text-sm tracking-super-wide uppercase mb-6">
           04 — Base légale
-        </p>
+        </h2>
         <div class="space-y-4 text-charcoal/70 leading-relaxed">
           <p>
             Le traitement de vos données repose sur votre <strong class="text-navy">consentement</strong>,
@@ -138,9 +139,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
       <!-- Conservation -->
       <div class="mb-16">
-        <p class="text-gold text-sm tracking-super-wide uppercase mb-6">
+        <h2 class="text-gold-deep text-sm tracking-super-wide uppercase mb-6">
           05 — Durée de conservation
-        </p>
+        </h2>
         <div class="space-y-4 text-charcoal/70 leading-relaxed">
           <p>
             Les données collectées via le formulaire de contact sont conservées pendant une durée
@@ -156,9 +157,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
       <!-- Droits des personnes -->
       <div class="mb-16">
-        <p class="text-gold text-sm tracking-super-wide uppercase mb-6">
+        <h2 class="text-gold-deep text-sm tracking-super-wide uppercase mb-6">
           06 — Vos droits
-        </p>
+        </h2>
         <div class="space-y-4 text-charcoal/70 leading-relaxed">
           <p>
             Conformément au RGPD, vous disposez des droits suivants sur vos données
@@ -167,32 +168,32 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <div class="grid sm:grid-cols-2 gap-4">
             <div class="bg-white p-6 border border-sand/50">
               <h3 class="text-navy font-medium text-sm mb-2">Droit d'accès</h3>
-              <p class="text-xs text-charcoal/50">Obtenir la confirmation que vos données sont traitées et en recevoir une copie.</p>
+              <p class="text-xs text-charcoal/70">Obtenir la confirmation que vos données sont traitées et en recevoir une copie.</p>
             </div>
             <div class="bg-white p-6 border border-sand/50">
               <h3 class="text-navy font-medium text-sm mb-2">Droit de rectification</h3>
-              <p class="text-xs text-charcoal/50">Faire corriger vos données si elles sont inexactes ou incomplètes.</p>
+              <p class="text-xs text-charcoal/70">Faire corriger vos données si elles sont inexactes ou incomplètes.</p>
             </div>
             <div class="bg-white p-6 border border-sand/50">
               <h3 class="text-navy font-medium text-sm mb-2">Droit à l'effacement</h3>
-              <p class="text-xs text-charcoal/50">Demander la suppression de vos données dans les conditions prévues par le RGPD.</p>
+              <p class="text-xs text-charcoal/70">Demander la suppression de vos données dans les conditions prévues par le RGPD.</p>
             </div>
             <div class="bg-white p-6 border border-sand/50">
               <h3 class="text-navy font-medium text-sm mb-2">Droit à la portabilité</h3>
-              <p class="text-xs text-charcoal/50">Recevoir vos données dans un format structuré et couramment utilisé.</p>
+              <p class="text-xs text-charcoal/70">Recevoir vos données dans un format structuré et couramment utilisé.</p>
             </div>
             <div class="bg-white p-6 border border-sand/50">
               <h3 class="text-navy font-medium text-sm mb-2">Droit d'opposition</h3>
-              <p class="text-xs text-charcoal/50">Vous opposer au traitement de vos données pour des motifs légitimes.</p>
+              <p class="text-xs text-charcoal/70">Vous opposer au traitement de vos données pour des motifs légitimes.</p>
             </div>
             <div class="bg-white p-6 border border-sand/50">
               <h3 class="text-navy font-medium text-sm mb-2">Droit de limitation</h3>
-              <p class="text-xs text-charcoal/50">Demander la limitation du traitement de vos données dans certains cas.</p>
+              <p class="text-xs text-charcoal/70">Demander la limitation du traitement de vos données dans certains cas.</p>
             </div>
           </div>
           <p>
             Pour exercer ces droits, contactez-nous par email à
-            <a href="mailto:dr.avocats@orange.fr" class="text-gold hover:underline">dr.avocats@orange.fr</a>
+            <a href="mailto:dr.avocats@orange.fr" class="text-gold-deep hover:underline">dr.avocats@orange.fr</a>
             ou par courrier à l'adresse du cabinet.
           </p>
         </div>
@@ -200,9 +201,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
       <!-- Sécurité -->
       <div class="mb-16">
-        <p class="text-gold text-sm tracking-super-wide uppercase mb-6">
+        <h2 class="text-gold-deep text-sm tracking-super-wide uppercase mb-6">
           07 — Sécurité
-        </p>
+        </h2>
         <div class="space-y-4 text-charcoal/70 leading-relaxed">
           <p>
             La SELARL DRB AVOCATS met en œuvre les mesures techniques et organisationnelles
@@ -218,23 +219,24 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
       <!-- Cookies -->
       <div class="mb-16">
-        <p class="text-gold text-sm tracking-super-wide uppercase mb-6">
+        <h2 class="text-gold-deep text-sm tracking-super-wide uppercase mb-6">
           08 — Cookies
-        </p>
+        </h2>
         <div class="space-y-4 text-charcoal/70 leading-relaxed">
           <p>
-            Ce site n'utilise <strong class="text-navy">aucun cookie</strong> de suivi, d'analyse
-            ou publicitaire. Seuls des cookies strictement nécessaires au fonctionnement technique
-            du site peuvent être utilisés.
+            Ce site ne dépose <strong class="text-navy">aucun cookie</strong> de suivi, d'analyse
+            ou publicitaire. La mesure d'audience (Vercel Web Analytics) fonctionne sans cookie et
+            sans identifiant personnel. Seuls des cookies strictement nécessaires au fonctionnement
+            technique du site peuvent être utilisés.
           </p>
         </div>
       </div>
 
       <!-- Réclamation -->
       <div>
-        <p class="text-gold text-sm tracking-super-wide uppercase mb-6">
+        <h2 class="text-gold-deep text-sm tracking-super-wide uppercase mb-6">
           09 — Réclamation
-        </p>
+        </h2>
         <div class="space-y-4 text-charcoal/70 leading-relaxed">
           <p>
             Si vous estimez que le traitement de vos données n'est pas conforme à la
@@ -245,7 +247,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <p><strong class="text-navy">CNIL</strong></p>
             <p>3, place de Fontenoy — TSA 80715</p>
             <p>75334 Paris Cedex 07</p>
-            <p>Site web : <a href="https://www.cnil.fr" target="_blank" rel="noopener" class="text-gold hover:underline">www.cnil.fr</a></p>
+            <p>Site web : <a href="https://www.cnil.fr" target="_blank" rel="noopener" class="text-gold-deep hover:underline">www.cnil.fr</a></p>
           </div>
         </div>
       </div>

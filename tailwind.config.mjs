@@ -14,6 +14,8 @@ export default {
           DEFAULT: '#c9a227',
           light: '#dbb84a',
           dark: '#a68520',
+          // Texte doré sur fond clair (crème/blanc) : contraste ≥ 5:1 (WCAG AA).
+          deep: '#806719',
         },
         cream: '#f8f7f4',
         sand: '#e8e4dc',
@@ -21,8 +23,8 @@ export default {
         slate: '#64748b',
       },
       fontFamily: {
-        display: ['Outfit', 'system-ui', 'sans-serif'],
-        body: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['"Outfit Variable"', 'Outfit', 'system-ui', 'sans-serif'],
+        body: ['"Inter Variable"', 'Inter', 'system-ui', 'sans-serif'],
       },
       letterSpacing: {
         'super-wide': '0.2em',

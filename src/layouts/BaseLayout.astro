@@ -1,7 +1,8 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { inject } from '@vercel/analytics';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/outfit';
 
 interface Props {
   readonly title: string;
@@ -9,6 +10,8 @@ interface Props {
   readonly currentPath?: string;
   readonly isTransparentHeader?: boolean;
   readonly image?: string;
+  /** Données structurées propres à la page, ajoutées après celles du cabinet. */
+  readonly schema?: Readonly<Record<string, unknown>>;
 }
 
 const {
@@ -16,94 +19,98 @@ const {
   description = "DRB Avocats - Cabinet d'avocats à Cherbourg-en-Cotentin. Anne RABAEY et Caroline BOT vous accompagnent en droit de la famille, droit pénal, droit immobilier et responsabilité civile.",
   currentPath = '/',
   isTransparentHeader = false,
-  image = '/og-image.svg',
+  image = '/og-image.png',
+  schema,
 } = Astro.props;
 
 const siteUrl = 'https://www.drbavocatscherbourg.com';
 const canonicalUrl = new URL(currentPath, siteUrl).href;
 const ogImageUrl = new URL(image, siteUrl).href;
 
-// Données structurées Schema.org
+// Données structurées Schema.org (cabinet + site), présentes sur toutes les pages.
+// Les avocates sont référencées par @id ; leur fiche Person est sur leur page.
 const schemaOrg = {
   "@context": "https://schema.org",
-  "@type": "LegalService",
-  "name": "DRB Avocats",
-  "alternateName": "Cabinet DRB Avocats Cherbourg",
-  "description": "Cabinet d'avocats à Cherbourg-en-Cotentin. Anne RABAEY et Caroline BOT - Droit de la famille, droit pénal, droit immobilier, responsabilité civile.",
-  "url": siteUrl,
-  "logo": `${siteUrl}/logo.png`,
-  "image": ogImageUrl,
-  "telephone": "+33233941355",
-  "email": "dr.avocats@orange.fr",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "3, rue de l'Alma - 1er étage",
-    "addressLocality": "Cherbourg-en-Cotentin",
-    "postalCode": "50102",
-    "addressRegion": "Normandie",
-    "addressCountry": "FR"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 49.6386,
-    "longitude": -1.6163
-  },
-  "openingHoursSpecification": [
+  "@graph": [
     {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      "opens": "09:30",
-      "closes": "12:00"
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      "url": `${siteUrl}/`,
+      "name": "DRB Avocats",
+      "alternateName": "DRB Avocats Cherbourg",
+      "inLanguage": "fr-FR",
+      "publisher": { "@id": `${siteUrl}/#cabinet` },
     },
     {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      "opens": "14:00",
-      "closes": "17:00"
-    }
-  ],
-  "priceRange": "€€",
-  "currenciesAccepted": "EUR",
-  "paymentAccepted": "Cash, Credit Card, Bank Transfer",
-  "areaServed": [
-    {
-      "@type": "City",
-      "name": "Cherbourg-en-Cotentin"
+      "@type": "LegalService",
+      "@id": `${siteUrl}/#cabinet`,
+      "name": "DRB Avocats",
+      "alternateName": "Cabinet DRB Avocats Cherbourg",
+      "description": "Cabinet de deux avocates à Cherbourg-en-Cotentin, Anne Rabaey (avocate et médiatrice) et Caroline Bot (avocate, ancien Bâtonnier du Barreau de Cherbourg) : droit de la famille, droit pénal, droit immobilier, responsabilité civile et médicale, droit des baux, droit bancaire, droit pénal routier et médiation.",
+      "url": `${siteUrl}/`,
+      "logo": `${siteUrl}/logo.png`,
+      "image": `${siteUrl}/images/cabinet-drb-avocats-cherbourg.jpg`,
+      "telephone": "+33233941355",
+      "email": "dr.avocats@orange.fr",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "3, rue de l'Alma, 1er étage",
+        "addressLocality": "Cherbourg-en-Cotentin",
+        "postalCode": "50102",
+        "addressRegion": "Normandie",
+        "addressCountry": "FR",
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 49.6386,
+        "longitude": -1.6163,
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "09:30",
+          "closes": "12:00",
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "14:00",
+          "closes": "17:00",
+        },
+      ],
+      "priceRange": "Premier rendez-vous : 60 € TTC",
+      "currenciesAccepted": "EUR",
+      "areaServed": [
+        { "@type": "City", "name": "Cherbourg-en-Cotentin" },
+        { "@type": "AdministrativeArea", "name": "Manche" },
+        { "@type": "AdministrativeArea", "name": "Normandie" },
+      ],
+      "founder": [
+        { "@id": `${siteUrl}/anne-rabaey#person` },
+        { "@id": `${siteUrl}/caroline-bot#person` },
+      ],
+      "employee": [
+        { "@id": `${siteUrl}/anne-rabaey#person` },
+        { "@id": `${siteUrl}/caroline-bot#person` },
+      ],
+      "knowsAbout": [
+        "Droit de la famille",
+        "Divorce",
+        "Droit pénal",
+        "Droit pénal routier",
+        "Droit immobilier",
+        "Vices cachés",
+        "Responsabilité civile",
+        "Responsabilité médicale",
+        "Préjudice corporel",
+        "Droit des baux",
+        "Droit bancaire",
+        "Droit des assurances",
+        "Médiation",
+      ],
     },
-    {
-      "@type": "AdministrativeArea",
-      "name": "Manche"
-    },
-    {
-      "@type": "AdministrativeArea", 
-      "name": "Normandie"
-    }
   ],
-  "sameAs": [
-    "https://www.avocats-cherbourg-drb.fr",
-    // À compléter avec vos profils : Pages Jaunes, LinkedIn, Facebook, avocat.fr, etc.
-  ],
-  "founder": [
-    {
-      "@type": "Person",
-      "name": "Anne Rabaey",
-      "jobTitle": "Avocat & Médiateur"
-    },
-    {
-      "@type": "Person",
-      "name": "Caroline Bot",
-      "jobTitle": "Avocat"
-    }
-  ],
-  "knowsAbout": [
-    "Droit de la famille",
-    "Droit pénal",
-    "Droit immobilier",
-    "Responsabilité civile",
-    "Droit bancaire",
-    "Droit des baux",
-    "Médiation"
-  ]
 };
 ---
 
@@ -112,28 +119,28 @@ const schemaOrg = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
+
     <!-- SEO de base -->
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="author" content="DRB Avocats - Anne Rabaey & Caroline Bot" />
     <link rel="canonical" href={canonicalUrl} />
-    
+
     <!-- Géolocalisation -->
     <meta name="geo.region" content="FR-50" />
     <meta name="geo.placename" content="Cherbourg-en-Cotentin" />
     <meta name="geo.position" content="49.6386;-1.6163" />
     <meta name="ICBM" content="49.6386, -1.6163" />
-    
+
     <!-- Thème -->
     <meta name="theme-color" content="#0c1821" />
     <meta name="msapplication-TileColor" content="#0c1821" />
-    
+
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    
+
     <!-- Open Graph (Facebook, LinkedIn) -->
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -145,37 +152,25 @@ const schemaOrg = {
     <meta property="og:image:alt" content="DRB Avocats - Cabinet d'avocats à Cherbourg" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:site_name" content="DRB Avocats" />
-    
+
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content="DRB Avocats - Cabinet d'avocats à Cherbourg" />
-    
-    <!-- Google Fonts - Modern & Elegant -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    
+
     <!-- Schema.org JSON-LD -->
     <script type="application/ld+json" set:html={JSON.stringify(schemaOrg)} />
-    
-    <!-- Vercel Analytics -->
-    <script>
-      {inject()};
-    </script>
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
   </head>
   <body class="font-body text-charcoal bg-cream antialiased">
     <Header currentPath={currentPath} isTransparent={isTransparentHeader} />
-    
+
     <main>
       <slot />
     </main>
-    
+
     <Footer />
   </body>
 </html>
@@ -184,12 +179,12 @@ const schemaOrg = {
   html {
     scroll-behavior: smooth;
   }
-  
+
   ::selection {
     background-color: #c9a227;
     color: white;
   }
-  
+
   :focus-visible {
     outline: 2px solid #c9a227;
     outline-offset: 2px;

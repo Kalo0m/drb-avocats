@@ -1,5 +1,7 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import anneRabaeyPhoto from "../assets/images/anne-rabaey-avocate-cherbourg.jpg";
 
 const domaines = [
   {
@@ -29,11 +31,52 @@ const domaines = [
 ] as const;
 
 const specialites = ["Famille", "Pénal", "Immobilier", "Assurances"] as const;
+const profileSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": "https://www.drbavocatscherbourg.com/anne-rabaey#profile",
+  "url": "https://www.drbavocatscherbourg.com/anne-rabaey",
+  "inLanguage": "fr-FR",
+  "isPartOf": {
+    "@id": "https://www.drbavocatscherbourg.com/#website"
+  },
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://www.drbavocatscherbourg.com/anne-rabaey#person",
+    "name": "Anne Rabaey",
+    "url": "https://www.drbavocatscherbourg.com/anne-rabaey",
+    "image": "https://www.drbavocatscherbourg.com/images/anne-rabaey-avocate-cherbourg.jpg",
+    "jobTitle": "Avocat & Médiateur",
+    "description": "Avocate (serment prêté à Caen le 12 janvier 1999), inscrite au Barreau de Cherbourg, titulaire d'un DESS en droit des assurances et d'un DU de Médiateur (IFOMENE), associée fondatrice de DRB Avocats.",
+    "worksFor": {
+      "@id": "https://www.drbavocatscherbourg.com/#cabinet"
+    },
+    "memberOf": {
+      "@type": "Organization",
+      "name": "Barreau de Cherbourg"
+    },
+    "knowsAbout": [
+      "Droit de la famille",
+      "Divorce",
+      "Droit pénal",
+      "Droit immobilier",
+      "Droit des assurances",
+      "Droit des contrats",
+      "Médiation"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Cherbourg-en-Cotentin",
+      "addressCountry": "FR"
+    }
+  }
+};
 ---
 
 <BaseLayout
-  title="Anne Rabaey — Avocat & Médiateur — DRB Avocats"
-  description="Anne Rabaey, avocat et médiateur à Cherbourg. Spécialisée en droit de la famille, droit pénal, droit immobilier et droit des assurances."
+  title="Anne Rabaey, avocate et médiatrice à Cherbourg | DRB Avocats"
+  description="Avocate depuis 1999 et médiatrice (DU IFOMENE), Anne Rabaey intervient à Cherbourg en droit de la famille, droit pénal, droit immobilier et assurances."
+  schema={profileSchema}
   currentPath="/anne-rabaey"
 >
   <!-- Hero -->
@@ -75,14 +118,20 @@ const specialites = ["Famille", "Pénal", "Immobilier", "Assurances"] as const;
         <!-- Image -->
         <div class="relative">
           <div class="aspect-[3/4] overflow-hidden bg-sand">
-            <img
-              src="https://le-de.cdn-website.com/e7b4430ff46446b59fbb67b6af12a95d/dms3rep/multi/opt/b6669fb7-269c-40fd-837b-129885ee29ab-1600-1920w.jpg"
-              alt="Anne Rabaey"
+            <Image
+              src={anneRabaeyPhoto}
+              alt="Anne Rabaey, avocate et médiatrice à Cherbourg"
+              width={600}
+              height={800}
+              fit="cover"
+              widths={[400, 600, 900, 1200]}
+              sizes="(min-width: 1024px) 560px, calc(100vw - 48px)"
+              priority
               class="w-full h-full object-cover"
             />
           </div>
           <div class="absolute -bottom-6 -right-6 p-8 bg-gold text-navy">
-            <p class="text-xs tracking-wider uppercase mb-1 opacity-60">
+            <p class="text-xs tracking-wider uppercase mb-1">
               Serment
             </p>
             <p class="font-display font-medium">12 janvier 1999</p>
@@ -92,7 +141,7 @@ const specialites = ["Famille", "Pénal", "Immobilier", "Assurances"] as const;
 
         <!-- Bio -->
         <div>
-          <p class="text-gold text-sm tracking-super-wide uppercase mb-6">
+          <p class="text-gold-deep text-sm tracking-super-wide uppercase mb-6">
             Parcours
           </p>
           <h2
@@ -122,7 +171,7 @@ const specialites = ["Famille", "Pénal", "Immobilier", "Assurances"] as const;
           </div>
 
           <div class="mt-12 pt-8 border-t border-sand">
-            <p class="text-xs tracking-wider uppercase text-charcoal/40 mb-4">
+            <p class="text-xs tracking-wider uppercase text-charcoal/70 mb-4">
               Domaines principaux
             </p>
             <div class="flex flex-wrap gap-3">
@@ -144,7 +193,7 @@ const specialites = ["Famille", "Pénal", "Immobilier", "Assurances"] as const;
   <section class="py-32 bg-white">
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
       <div class="text-center mb-20">
-        <p class="text-gold text-sm tracking-super-wide uppercase mb-6">
+        <p class="text-gold-deep text-sm tracking-super-wide uppercase mb-6">
           Expertise
         </p>
         <h2 class="text-3xl lg:text-4xl font-display font-light text-navy">
@@ -157,13 +206,13 @@ const specialites = ["Famille", "Pénal", "Immobilier", "Assurances"] as const;
         {
           domaines.map((domaine) => (
             <div class="bg-white p-10 hover:bg-cream transition-colors duration-300">
-              <p class="text-gold text-xs tracking-wider uppercase mb-3">
+              <p class="text-gold-deep text-xs tracking-wider uppercase mb-3">
                 {domaine.subtitle}
               </p>
               <h3 class="text-lg font-display font-medium text-navy mb-3">
                 {domaine.title}
               </h3>
-              <p class="text-sm text-charcoal/50 leading-relaxed">
+              <p class="text-sm text-charcoal/70 leading-relaxed">
                 {domaine.description}
               </p>
             </div>
